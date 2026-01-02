@@ -1,0 +1,19 @@
+<div class="business-type-sheet">
+  <div class="business-type-list">
+    <button
+      *ngFor="let businessType of businessTypes"
+      class="business-type-item"
+      [class.selected]="isSelected(businessType.id)"
+      (click)="selectBusinessType(businessType)"
+      type="button"
+    >
+      <ion-icon [name]="businessType.icon" class="business-type-icon"></ion-icon>
+      <div class="business-type-info">
+        <span class="business-type-name">{{ businessType.name }}</span>
+        <span class="business-type-description" *ngIf="businessType.description">{{ businessType.description }}</span>
+      </div>
+      <ion-icon *ngIf="isSelected(businessType.id)" name="checkmark" class="check-icon"></ion-icon>
+    </button>
+  </div>
+</div>
+

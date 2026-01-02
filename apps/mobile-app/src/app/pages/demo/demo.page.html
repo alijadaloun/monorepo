@@ -1,0 +1,117 @@
+<ion-content class="demo-content">
+  <div class="demo-container">
+    <div class="header-section">
+      <img src="assets/icon/inframappa_inc_logo.jpg" alt="InfraMappa Logo" class="logo">
+      <h1>
+        InfraMappa
+      </h1>
+    </div>
+    <p class="description">
+      Click the buttons below to open different bottom sheet examples.
+    </p>
+    
+    <!-- Test Sheet Events - Displayed at the top -->
+    <div class="result-section top-events-section" *ngIf="testSheetEventCount > 0">
+      <h2>Test Sheet Events:</h2>
+      <p class="selected-text">
+        <strong>Event Count:</strong> {{ testSheetEventCount }}
+      </p>
+      <p class="selected-text" *ngIf="lastTestSheetEvent">
+        <strong>Last Event:</strong> {{ lastTestSheetEvent | json }}
+      </p>
+      <div *ngIf="testSheetEvents.length > 0">
+        <h3>All Events:</h3>
+        <div class="events-list">
+          <div class="event-item" *ngFor="let eventItem of testSheetEvents; let i = index">
+            <p class="event-number">Event #{{ i + 1 }}</p>
+            <p class="event-data">{{ eventItem.data | json }}</p>
+            <p class="event-time">{{ eventItem.timestamp | date:'short' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="buttons-container">
+      <ion-button 
+        expand="block" 
+        size="large"
+        (click)="openLanguageSheet($event)"
+        class="demo-button"
+      >
+        <ion-icon name="language-outline" slot="start"></ion-icon>
+        Select Language
+      </ion-button>
+      
+      <ion-button
+        expand="block" 
+        size="large"
+        (click)="openNationalitySheet($event)"
+        class="demo-button"
+      >
+        <ion-icon name="flag-outline" slot="start"></ion-icon>
+        Select Nationality
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        size="large"
+        (click)="openBusinessTypeSheet($event)"
+        class="demo-button"
+      >
+        <ion-icon name="business-outline" slot="start"></ion-icon>
+        Select Business Type
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        size="large"
+        (click)="openSettingsSheet($event)"
+        class="demo-button"
+      >
+        <ion-icon name="settings-outline" slot="start"></ion-icon>
+        Open Settings
+      </ion-button>
+      
+      <ion-button 
+        expand="block" 
+        size="large"
+        (click)="openTestSheet($event)"
+        class="demo-button test-button"
+      >
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Test Sheet
+      </ion-button>
+      <ion-button 
+        expand="block" 
+        size="large"
+        (click)="openLocationSheet($event)"
+        class="demo-button location-button"
+      >
+        <ion-icon name="location-outline" slot="start"></ion-icon>
+        Select Location
+      </ion-button>
+    </div>
+    
+    <div class="results-container">
+      <div class="result-section" *ngIf="selectedLanguage">
+        <h2>Selected Language:</h2>
+        <p class="selected-text">{{ selectedLanguageText }}</p>
+      </div>
+      
+      <div class="result-section" *ngIf="selectedNationality">
+        <h2>Selected Nationality:</h2>
+        <p class="selected-text">{{ selectedNationalityText }}</p>
+      </div>
+      
+      <div class="result-section" *ngIf="selectedBusinessType">
+        <h2>Selected Business Type:</h2>
+        <p class="selected-text">{{ selectedBusinessTypeText }}</p>
+      </div>
+      <div class="result-section" *ngIf="selectedLocation">
+        <h2>Selected Location:</h2>
+        <p class="selected-text">{{ selectedLocationText }}</p>
+      </div>
+    </div>
+  </div>
+</ion-content>
+

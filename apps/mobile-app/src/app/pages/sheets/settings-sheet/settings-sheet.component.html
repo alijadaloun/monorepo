@@ -1,0 +1,73 @@
+<p>Settings Sheet mock layout lorem ipsum dolor sit amet</p>
+<div class="settings-sheet">
+  <!-- Header Section -->
+  <div class="settings-header">
+    <h2 class="settings-title">Settings</h2>
+    <button class="close-button" (click)="closeSheet()" type="button">
+      <ion-icon name="close"></ion-icon>
+    </button>
+  </div>
+  
+  <!-- Settings List -->
+  <div class="settings-list">
+    <div class="setting-item" *ngFor="let setting of displaySettings">
+      <!-- Icon and Info -->
+      <div class="setting-info">
+        <div class="setting-icon-wrapper">
+          <ion-icon [name]="setting.icon" class="setting-icon"></ion-icon>
+        </div>
+        <div class="setting-details">
+          <span class="setting-label">{{ setting.label }}</span>
+          <span class="setting-description" *ngIf="setting.description">
+            {{ setting.description }}
+          </span>
+        </div>
+      </div>
+      
+      <!-- Control -->
+      <div class="setting-control">
+        <!-- Toggle -->
+        <ion-toggle
+          *ngIf="setting.type === 'toggle'"
+          [checked]="setting.value"
+          (ionChange)="onToggleChange(setting, $event)"
+          color="primary"
+        ></ion-toggle>
+        
+        <!-- Select -->
+        <ion-select
+          *ngIf="setting.type === 'select'"
+          [value]="setting.value"
+          (ionChange)="onSelectChange(setting, $event)"
+          interface="popover"
+          class="setting-select"
+        >
+          <ion-select-option *ngFor="let option of setting.options" [value]="option.value">
+            {{ option.label }}
+          </ion-select-option>
+        </ion-select>
+        
+        <!-- Button -->
+        <ion-button
+          *ngIf="setting.type === 'button'"
+          fill="clear"
+          size="small"
+          (click)="onButtonClick(setting)"
+          class="setting-button"
+        >
+          <ion-icon name="chevron-forward" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="settings-footer">
+    <ion-button expand="block" fill="outline" (click)="closeSheet()" class="cancel-button">
+      Cancel
+    </ion-button>
+    <ion-button expand="block" (click)="closeSheet()" class="save-button">
+      Save Changes
+    </ion-button>
+  </div>
+</div>
+

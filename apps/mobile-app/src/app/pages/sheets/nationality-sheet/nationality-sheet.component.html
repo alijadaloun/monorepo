@@ -1,0 +1,17 @@
+<div class="nationality-sheet">
+  <div class="nationality-list">
+    <button
+      *ngFor="let nationality of nationalities"
+      class="nationality-item"
+      [class.selected]="isSelected(nationality.code)"
+      (click)="selectNationality(nationality)"
+      type="button"
+    >
+      <span class="nationality-flag">{{ nationality.flag }}</span>
+      <span class="nationality-name">{{ nationality.name }}</span>
+      <span class="nationality-code">{{ nationality.code }}</span>
+      <ion-icon *ngIf="isSelected(nationality.code)" name="checkmark" class="check-icon"></ion-icon>
+    </button>
+  </div>
+</div>
+

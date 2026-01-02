@@ -1,0 +1,11 @@
+<div class="bottom-sheet-wrapper">
+  <div class="bottom-sheet-header">
+    <div class="drag-handle" *ngIf="title || !title"></div>
+    <h2 class="bottom-sheet-title" *ngIf="title">{{ title }}</h2>
+  </div>
+  
+  <div class="bottom-sheet-content">
+    <ng-container #contentContainer></ng-container>
+  </div>
+</div>
+

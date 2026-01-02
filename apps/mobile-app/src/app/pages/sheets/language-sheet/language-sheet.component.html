@@ -1,0 +1,17 @@
+<div class="language-sheet">
+  <div class="language-list">
+    <button
+      *ngFor="let lang of languages"
+      class="language-item"
+      [class.selected]="isSelected(lang)"
+      (click)="selectLanguage(lang)"
+      type="button"
+    >
+      <span class="language-flag">{{ lang.flag }}</span>
+      <span class="language-name">{{ lang.name }}</span>
+      <span class="language-code">{{ lang.code }}</span>
+      <ion-icon *ngIf="isSelected(lang)" name="checkmark" class="check-icon"></ion-icon>
+    </button>
+  </div>
+</div>
+

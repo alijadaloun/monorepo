@@ -1,59 +1,44 @@
-# P
+# Monorepo architecture
+##This project follows the monorepo Architecture with two directories *apps* and *libs*:
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+## *apps*:
+Contains the runnable applicaitons
+to generate an application: go to the apps directory in the cmd, then type:
+`ng g application app-name`
+This will create an application having a `tsconfig.app.json` & `tsconfig.spec.json` files
 
-## Development server
+When generating an aplicaiton using `ng g application app-name`, angular automatically edits the root tsconfig.json file specifically the `"references":{}` field. This field have reference for all tsconfig files of the apps in our project.
 
-To start a local development server, run:
+### *In angular.json:*
+In angular.json, under the `"projects":{}` field, when typing `ng g application app-name`, angular automatically adds the application to the projects field, specifying the project type, root, source root, commands to run the project, and other useful metadata.
 
-```bash
-ng serve
-```
+## *libs:*
+to generate a library: `ng g lib library-name`
+to getthe library in libs directory, the `"newProjectRoot":"apps"` in angular.json file should be changed to libs instead of apps. Since this is the default folder where generation takes place.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+A library have two directories, *ui* and *shared*:
 
-## Code scaffolding
+### ui:
+This library contain purely reusable components, no api calls, no specfic components.
+An example is a button. The button is reusable through the whole application; and following the monorepo architecture, the best-practice is to place it in the ui directory in libs, in the following structure:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+libs/
+└── ui/
+    ├── src/
+    │   ├── lib/
+    │   │   └── button/
+    │   │       ├── button.component.ts
+    │   │       ├── button.component.html
+    │   │       └── button.component.scss
+    │   └── index.ts
+    └── tsconfig.json
+In our case the bottom sheet is made reusable and placed inside *ui*.
+### libs:
+This library contain shared business logic and utilities, not UI-related.
+An example is: API services, date utilities, models, and validators.
 
-```bash
-ng generate component component-name
-```
+## Execution:
+To execute: use ng serve app-name
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-```bash
-ng generate --help
-```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
