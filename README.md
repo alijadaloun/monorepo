@@ -22,6 +22,7 @@ A library have two directories, *ui* and *shared*:
 This library contain purely reusable components, no api calls, no specfic components.
 An example is a button. The button is reusable through the whole application; and following the monorepo architecture, the best-practice is to place it in the ui directory in libs, in the following structure:
 
+```ts
 libs/
 └── ui/
     ├── src/
@@ -32,6 +33,7 @@ libs/
     │   │       └── button.component.scss
     │   └── index.ts
     └── tsconfig.json
+```
 In our case the bottom sheet is made reusable and placed inside *ui*.
 ### libs:
 This library contain shared business logic and utilities, not UI-related.
