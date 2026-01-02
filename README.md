@@ -1,5 +1,5 @@
 # Monorepo architecture
-##This project follows the monorepo Architecture with two directories *apps* and *libs*:
+## This project follows the monorepo Architecture with two directories *apps* and *libs*:
 
 ## *apps*:
 Contains the runnable applicaitons
@@ -23,6 +23,7 @@ This library contain purely reusable components, no api calls, no specfic compon
 An example is a button. The button is reusable through the whole application; and following the monorepo architecture, the best-practice is to place it in the ui directory in libs, in the following structure:
 
 ```ts
+
 libs/
 └── ui/
     ├── src/
@@ -33,6 +34,7 @@ libs/
     │   │       └── button.component.scss
     │   └── index.ts
     └── tsconfig.json
+
 ```
 In our case the bottom sheet is made reusable and placed inside *ui*.
 ### libs:
@@ -40,7 +42,7 @@ This library contain shared business logic and utilities, not UI-related.
 An example is: API services, date utilities, models, and validators.
 
 ## Execution:
-To execute: use ng serve app-name
+To execute, run: `ng serve app-name`
 
 
 
