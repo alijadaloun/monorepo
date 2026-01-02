@@ -45,4 +45,24 @@ An example is: API services, date utilities, models, and validators.
 To execute, run: `ng serve app-name`
 
 
+## Execution of mobile-app on phone, run:
+```bash
+npm install @capacitor/core @capacitor/cli
+npm install @capacitor/android @capacitor/ios
+```
+Initialize capacitor:
+`npx cap init`
+Build the app:
+`ng build mobile-app`
+Add platforms (Android/ IOS):
+```bash
+npx cap add android
+npx cap add ios
+```
+Sync capacitor:
+`npx cap sync`
+Run on emulator:
+`npx cap run android`
+
+
 
