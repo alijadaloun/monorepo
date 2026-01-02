@@ -1,7 +1,7 @@
 # Monorepo architecture
-## This project follows the monorepo Architecture with two directories *apps* and *libs*:
+## This project follows the monorepo Architecture with two directories :***apps*** and ***libs***:
 
-## *apps*:
+## **apps**:
 Contains the runnable applicaitons
 to generate an application: go to the apps directory in the cmd, then type:
 `ng g application app-name`
@@ -12,13 +12,13 @@ When generating an aplicaiton using `ng g application app-name`, angular automat
 ### *In angular.json:*
 In angular.json, under the `"projects":{}` field, when typing `ng g application app-name`, angular automatically adds the application to the projects field, specifying the project type, root, source root, commands to run the project, and other useful metadata.
 
-## *libs:*
+## **libs:**
 to generate a library: `ng g lib library-name`
 to getthe library in libs directory, the `"newProjectRoot":"apps"` in angular.json file should be changed to libs instead of apps. Since this is the default folder where generation takes place.
 
 A library have two directories, *ui* and *shared*:
 
-### ui:
+### **ui:**
 This library contain purely reusable components, no api calls, no specfic components.
 An example is a button. The button is reusable through the whole application; and following the monorepo architecture, the best-practice is to place it in the ui directory in libs, in the following structure:
 
