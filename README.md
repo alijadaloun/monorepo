@@ -69,7 +69,7 @@ This directive is used to display error messages related to validation.
 ```ts
 @Input() errorMessage: string
 ```
-
+ 
 As an example if the email field is invalid in `RegisterForm` component:
 
 ```html
@@ -122,7 +122,18 @@ As an example in `ContactForm` component:
 ```
 
 This will show a hint inside the input field to guide the user on what data should be entered.
+# Full consumption of the ui InputForm Library in a Login page:
 
+<form  [formGroup]="form"  >
+        <h1>Name:</h1>
+        <app-name-form></app-name-form>
+        <h1>Phone#:</h1>
+        <app-phone-form></app-phone-form>
+        <h1>Password:</h1>
+        <app-password-form></app-password-form>
+        <button class="btn-primary" (click)="onSubmit()" >Sign In</button>
+        
+      </form>
 
 
 
