@@ -1,59 +1,131 @@
-# P
+# To build the libraries, run
+`ng build ui`
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+# *InputForm Library*
+The InputForm is developed to allow for reusable and standalone input forms; The InputForm component allow children components to specify directives such as:
+- type
+- required
+- inputClass
+- errorMessage
+- inputId
+- placeholder
+Each one have a seperate funciton:
+## type:
 
-## Development server
+We can do one of these form types :
 
-To start a local development server, run:
+```ts
+@Input() type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
+```
+As an example lets take password form. In the `PasswordForm` component that will reuse `InputForm`, we should inject type as:
 
-```bash
-ng serve
+<lib-input-form 
+type="password"
+></lib-input-form>
+
+## required:
+
+This directive is used to indicate if the input field is required or not.
+
+```ts
+@Input() required: boolean
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+As an example if we want to make email field required in `RegisterForm` component, we should inject required as:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```html
+<lib-input-form 
+  type="email"
+  required>
+</lib-input-form>
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+This will mark the field as required and apply accessibility attribute `aria-required="true"`.
 
-```bash
-ng generate --help
+
+## inputClass:
+
+This directive allow the parent component to inject custom css classes into the input element.
+
+```ts
+@Input() inputClass: string
 ```
 
-## Building
+As an example if we want to style the input inside `LoginForm` component:
 
-To build the project run:
-
-```bash
-ng build
+```html
+<lib-input-form 
+  inputClass="primary-input large-input">
+</lib-input-form>
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+This allow full control of styling without modifying the InputForm component.
 
-## Running unit tests
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## errorMessage:
 
-```bash
-ng test
+This directive is used to display error messages related to validation.
+
+```ts
+@Input() errorMessage: string
 ```
 
-## Running end-to-end tests
+As an example if the email field is invalid in `RegisterForm` component:
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+```html
+<lib-input-form 
+  type="email"
+  [errorMessage]="emailInvalid ? 'Invalid email address' : ''">
+</lib-input-form>
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+This will display the error message under the input field only when the condition is met.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## inputId:
+
+This directive allow binding between external label and input field.
+
+```ts
+@Input() inputId: string
+```
+
+As an example in `ProfileForm` component:
+
+```html
+<label for="username">Username</label>
+
+<lib-input-form 
+  inputId="username">
+</lib-input-form>
+```
+
+This allow clicking the label to focus the input field and improve accessibility.
+
+
+
+## placeholder:
+
+This directive is used to show grey helper text inside the input field.
+
+```ts
+@Input() placeholder: string
+```
+
+As an example in `ContactForm` component:
+
+```html
+<lib-input-form 
+  placeholder="Enter your phone number">
+</lib-input-form>
+```
+
+This will show a hint inside the input field to guide the user on what data should be entered.
+
+
+
+
+
+
+

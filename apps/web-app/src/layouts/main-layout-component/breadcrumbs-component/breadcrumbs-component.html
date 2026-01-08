@@ -1,0 +1,9 @@
+<nav class="breadcrumbs">
+  <ol>
+    <li *ngFor="let crumb of breadcrumbs; let last = last">
+      <span *ngIf="last" class="current">{{ crumb }}</span>
+      <span *ngIf="!last">{{ crumb }}</span>
+      <span *ngIf="!last" class="separator">/</span>
+    </li>
+  </ol>
+</nav>

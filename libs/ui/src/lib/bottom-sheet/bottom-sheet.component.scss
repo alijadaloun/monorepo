@@ -1,0 +1,55 @@
+.bottom-sheet-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.bottom-sheet-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  flex-shrink: 0;
+}
+
+.bottom-sheet-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.bottom-sheet-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+}
+
+:host ::ng-deep {
+
+  ion-modal.bottom-sheet-modal {
+    --box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    --border-radius: 20px 20px 0 0;
+  }
+
+  ion-modal.bottom-sheet-modal::part(content) {
+    border-radius: 20px 20px 0 0;
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+  }
+
+  ion-modal.bottom-sheet-modal.bottom-sheet-positioned {
+    --height: 100vh;
+    --max-height: none;
+  }
+
+  ion-modal.bottom-sheet-modal.bottom-sheet-positioned::part(content) {
+    margin-top: var(--top-offset, 0px);
+    height: 100vh !important;
+    max-height: none !important;
+    min-height: 100vh !important;
+  }
+}
+
+

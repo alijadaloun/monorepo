@@ -13,7 +13,13 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "ui": [
+        "./dist/ui",
+        "./dist/ui"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -29,6 +35,24 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/web-app/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/web-app/tsconfig.spec.json"
+    },
+    {
+      "path": "./apps/mobile-app/tsconfig.app.json"
+    },
+    {
+      "path": "./apps/mobile-app/tsconfig.spec.json"
+    },
+    {
+      "path": "./libs/ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./libs/ui/tsconfig.spec.json"
     }
   ]
 }
