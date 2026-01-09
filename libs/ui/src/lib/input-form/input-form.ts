@@ -7,7 +7,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@a
   imports: [ReactiveFormsModule, CommonModule],
   template: `
       <input 
-        [id]="inputId"
+        [attr.id]="inputId"
         [type]="type"
         [class]="inputClass"
         [value]="value"
@@ -17,9 +17,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@a
         (blur)="onBlur()"
         [attr.aria-required]="required"
         >
-        <span *ngIf="errorMessage" class="error-message">{{ errorMessage }}</span>
-        <span *ngIf="hint" class="hint">{{ hint }}</span>
-  
+        <span *ngIf="errorMessage" class="error-message">{{ errorMessage }}</span>  
   `,
   providers:[
     {
@@ -41,7 +39,6 @@ ngOnInit() {
   @Input() required = false;
   @Input() inputClass = '';
   @Input() errorMessage = '';
-  @Input() hint = '';
   @Input() inputId = '';
   @Input() placeholder = '';
   
