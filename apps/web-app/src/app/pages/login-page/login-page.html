@@ -1,0 +1,39 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to your account</p>
+          
+      <form  [formGroup]="form"  >
+        <!-- <h1>Name:</h1>
+        <app-name-form
+
+        ></app-name-form> -->
+        <!-- <h1>Phone#:</h1>
+        <app-phone-form
+        formControlName="phone"
+
+        ></app-phone-form>
+        <h1>Password:</h1>
+        <app-password-form
+        formControlName="password"
+
+        ></app-password-form> -->
+        <lib-button
+        [disabled]=false
+        variant="danger"
+        class="w-full"
+        (click)="onSubmit()" >Sign In</lib-button>
+        
+      </form>
+      
+    <div  *ngIf="authenticated">
+      <p>Successssss</p>
+      </div>
+
+    
+    <p class="footer-text">
+      Don't have an account? 
+    </p>
+  </div>
+</div>
+

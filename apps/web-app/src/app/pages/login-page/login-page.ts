@@ -5,10 +5,11 @@ import { Router, RouterLink } from '@angular/router';
 import { PhoneForm } from '../../forms/phone-form/phone-form';
 import { NameForm } from '../../forms/name-form/name-form';
 import { PasswordForm } from "../../forms/password-form/password-form";
-
+import { Button } from 'ui';
 @Component({
   selector: 'app-login-page',
-  imports: [CommonModule, ReactiveFormsModule, PhoneForm, NameForm, PasswordForm],
+  imports: [CommonModule, ReactiveFormsModule, PhoneForm, 
+    NameForm, PasswordForm, Button],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })
@@ -19,17 +20,17 @@ export class LoginPage {
   password = 'ggg1234';
   authenticated=false;
   form = new FormGroup ({
-    email : new FormControl('email'),
+    name : new FormControl('name'),
     password: new FormControl('password'),
     phone: new FormControl('phone here')
     
   });
   onSubmit(){
     console.log(this.authenticated);
-    if(this.form.value.email==this.email && this.form.value.password==this.password && this.form.dirty){
+    if(this.form.value.name==this.email && this.form.value.password==this.password && this.form.dirty){
       this.authenticated=true;
       this.form.reset({
-        email: 'enter email',
+        name: 'enter email',
         password: 'th'
       });
        this.router.navigateByUrl('/home')

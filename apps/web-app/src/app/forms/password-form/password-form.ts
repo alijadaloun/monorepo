@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, forwardRef } from '@angular/core';
+import { FormControl, FormGroup, NG_VALUE_ACCESSOR, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputForm } from 'ui';
 
 @Component({
@@ -7,10 +7,7 @@ import { InputForm } from 'ui';
   imports: [InputForm, ReactiveFormsModule],
   template: 
   `
-  <form [formGroup]="form">
       <lib-input-form 
-      formControlName="password"
-      
       type="password"
       [required]=true
       inputClass="input-primary"
@@ -18,10 +15,16 @@ import { InputForm } from 'ui';
       [errorMessage]="getPasswordErrorMessage()"
 
       ></lib-input-form>
-</form>
 
   `
-})
+,
+providers: [
+  {
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => PasswordForm),
+    multi: true,
+  }
+]})
 export class PasswordForm {
   form = new FormGroup({
     password: new FormControl(null,[

@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
-import { AuthLayoutComponent } from '../layouts/auth-layout-component/auth-layout-component';
-import { MainLayoutComponent } from '../layouts/main-layout-component/main-layout-component';
-import { LoginPage } from '../pages/login-page/login-page';
-import { RegisterPage } from '../pages/register-page/register-page';
-import { HomePage } from '../pages/home-page/home-page';
-import { DashboardPage } from '../pages/dashboard-page/dashboard-page';
-import { ProfilePage } from '../pages/profile-page/profile-page';
+import { AuthLayoutComponent } from './layouts/auth-layout-component/auth-layout-component';
+import { MainLayoutComponent } from './layouts/main-layout-component/main-layout-component';
+import { LoginPage } from './pages/login-page/login-page';
+import { RegisterPage } from './pages/register-page/register-page';
+import { HomePage } from './pages/home-page/home-page';
+import { DashboardPage } from './pages/dashboard-page/dashboard-page';
+import { ProfilePage } from './pages/profile-page/profile-page';
 
 export const routes: Routes = [
   {
