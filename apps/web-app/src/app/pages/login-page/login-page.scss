@@ -85,3 +85,18 @@
   }
 }
 
+.lib-button {
+  width: 100%;
+  margin-top: 1.5rem;
+
+  ::ng-deep lib-button {
+    display: block;
+    width: 100%;
+
+    button.btn {
+      width: 100%;
+      border-radius: 6px; // Match form input border radius
+    }
+  }
+}
+

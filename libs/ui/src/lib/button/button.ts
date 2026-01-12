@@ -10,33 +10,21 @@ import { MatIcon } from '@angular/material/icon';
     <button
       [type]="type"
       [disabled]="disabled"
+      [ngClass]="['btn']"
       (click)="handleClick($event)">
-
-      <mat-icon *ngIf="icon && !loading">{{ icon }}</mat-icon>
-
-      <span *ngIf="!loading">
-        <ng-content></ng-content>
-      </span>
-
-      <span *ngIf="loading" class="spinner"></span>
+      <mat-icon *ngIf="icon">{{ icon }}</mat-icon>
+      <ng-content></ng-content>
     </button>
-  `,
-  styles:`
-
-  
   `
 })
 export class Button {
 
-  @Input() variant: 'primary' | 'secondary' | 'danger' | 'ghost' = 'primary';
-  @Input() size: 'sm' | 'md' | 'lg' = 'md';
   @Input() disabled = false;
-  @Input() loading = false;
   @Input() icon = '';
   @Input() type: 'button' | 'submit' | 'reset' = 'button';
 
   handleClick(event: Event) {
-    if (this.loading || this.disabled) {
+    if (this.disabled) {
       event.preventDefault();
       event.stopPropagation();
     }

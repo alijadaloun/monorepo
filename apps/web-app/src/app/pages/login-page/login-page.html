@@ -17,14 +17,18 @@
         <app-password-form
         formControlName="password"
 
-        ></app-password-form> -->
-        <lib-button
-        [disabled]=false
-        variant="danger"
-        class="w-full"
-        (click)="onSubmit()" >Sign In</lib-button>
-        
+        ></app-password-form> -->        
       </form>
+
+      <div class="lib-button">
+
+        <lib-button
+        [disabled]="false"
+        (click)="onSubmit()" >Sign In</lib-button>
+
+      </div>
+
+        
       
     <div  *ngIf="authenticated">
       <p>Successssss</p>
