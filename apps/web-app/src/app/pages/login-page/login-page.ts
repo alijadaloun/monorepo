@@ -5,11 +5,11 @@ import { Router, RouterLink } from '@angular/router';
 import { PhoneForm } from '../../forms/phone-form/phone-form';
 import { NameForm } from '../../forms/name-form/name-form';
 import { PasswordForm } from "../../forms/password-form/password-form";
-import { Button } from 'ui';
+import { Button, TextareaForm  } from 'ui';
 @Component({
   selector: 'app-login-page',
-  imports: [CommonModule, ReactiveFormsModule, PhoneForm, 
-    NameForm, PasswordForm, Button],
+  imports: [CommonModule, ReactiveFormsModule,
+    Button, TextareaForm ],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })

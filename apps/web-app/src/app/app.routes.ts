@@ -9,7 +9,7 @@ import { ProfilePage } from './pages/profile-page/profile-page';
 
 export const routes: Routes = [
   {
-    path: 'auth',
+    path: '',
     component: AuthLayoutComponent,
     children: [
       { path: 'login', component: LoginPage },
@@ -18,7 +18,7 @@ export const routes: Routes = [
     ],
   },
   {
-    path: '',
+    path: 'main',
     component: MainLayoutComponent,
     children: [
       { path: 'home', component: HomePage },
